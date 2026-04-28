@@ -1,0 +1,14 @@
+[Unit]
+Description=NQ Trading Daemon — killzone monitor and alerts
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/home/azrinputra/nqtradingalerts/bin/python3 /home/azrinputra/nq_daemon.py
+Restart=on-failure
+RestartSec=30s
+EnvironmentFile=/home/azrinputra/.nq_trading.env
+
+[Install]
+WantedBy=default.target
